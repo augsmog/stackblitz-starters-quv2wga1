@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Educated Gamer - Navigation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .nav-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .nav-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .nav-card {
+            background: #f7f7f7;
+            padding: 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+            display: block;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+        
+        .nav-card h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .nav-card p {
+            color: #666;
+            margin: 0;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+        
+        .status.live {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.preview {
+            background: #fff3cd;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-container">
+        <h1>🎮 The Educated Gamer</h1>
+        <p class="subtitle">Development Navigation</p>
+        
+        <div class="nav-grid">
+            <a href="index.html" class="nav-card">
+                <h2>Main Landing Page</h2>
+                <p>Browse game reviews, expert ratings, and educational analysis</p>
+                <span class="status live">Live</span>
+            </a>
+            
+            <a href="dashboard.html" class="nav-card">
+                <h2>Parent Dashboard</h2>
+                <p>Connect gaming accounts and track your child's learning progress</p>
+                <span class="status live">Live</span>
+            </a>
+            
+            <a href="page2.html" class="nav-card">
+                <h2>Additional Page</h2>
+                <p>Your existing page2.html content</p>
+                <span class="status preview">Preview</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

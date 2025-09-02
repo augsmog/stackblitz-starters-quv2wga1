@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Educated Gamer - Where Gaming Meets Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --dark-bg: #0f0f1e;
+            --card-bg: #1a1a2e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b8;
+            --accent: #667eea;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .btn-dashboard {
+            padding: 10px 20px;
+            background: var(--primary-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-dashboard:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 80px;
+            position: relative;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1), transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5em;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 60px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        /* Search Section */
+        .search-section {
+            max-width: 800px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+
+        .search-container {
+            position: relative;
+            background: var(--card-bg);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 60px 20px 30px;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.1em;
+            outline: none;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-gradient);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .filter-tab {
+            padding: 12px 24px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--accent);
+        }
+
+        .filter-tab.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+        }
+
+        /* Games Grid */
+        .games-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .view-all {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .view-all:hover {
+            transform: translateX(5px);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .game-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .rating-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .rating-high {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+
+        .rating-medium {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        .rating-low {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+        }
+
+        .game-info {
+            padding: 25px;
+        }
+
+        .game-title {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .game-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .educational-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            padding: 5px 12px;
+            background: rgba(102, 126, 234, 0.2);
+            color: var(--accent);
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .tag.strength {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--success);
+        }
+
+        .tag.concern {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--warning);
+        }
+
+        .expert-reviews {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .expert-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+
+        .expert-badge:hover::after {
+            content: attr(data-expert);
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            padding: 5px 10px;
+            border-radius: 5px;
+            white-space: nowrap;
+            font-size: 0.9em;
+            z-index: 10;
+        }
+
+        /* Featured Review */
+        .featured-section {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .featured-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 30px;
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .featured-content h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .featured-description {
+            color: var(--text-secondary);
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 400px;
+            background: var(--primary-gradient);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Experts Section (we will REUSE these styles for How We Grade) */
+        .experts-section {
+            background: var(--card-bg);
+            padding: 80px 20px;
+            margin-top: 80px;
+        }
+
+        .experts-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .experts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .expert-card {
+            background: var(--dark-bg);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .expert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .expert-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+        }
+
+        .expert-name {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .expert-title {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .expert-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .expert-stat {
+            text-align: center;
+        }
+
+        .expert-stat-value {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .expert-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.8em;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            max-width: 1000px;
+            margin: 100px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .cta-card {
+            background: var(--primary-gradient);
+            padding: 60px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-description {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 15px 30px;
+            background: white;
+            color: var(--accent);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary {
+            padding: 15px 30px;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            border: 2px solid white;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover,
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-bg);
+            padding: 60px 20px 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(160, 160, 184, 0.2);
+            color: var(--text-secondary);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .featured-card {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-card {
+                padding: 40px 20px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">🎮 The Educated Gamer</div>
+            <div class="nav-links">
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#how-we-grade" class="nav-link">How we grade</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="/dashboard.html" class="btn-dashboard">Parent Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transform Screen Time Into Learning Time</h1>
+            <p class="hero-subtitle">Expert-reviewed educational ratings for every game your child plays</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">2,847</div>
+                    <div class="stat-label">Games Reviewed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2.0</div>
+                    <div class="stat-label">Assessment Framework (version)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">94%</div>
+                    <div class="stat-label">Parent Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search for a game or educational topic...">
+            <button class="search-btn">
+                <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <div class="filter-tab active">All Games</div>
+        <div class="filter-tab">STEM Focus</div>
+        <div class="filter-tab">Creativity</div>
+        <div class="filter-tab">Critical Thinking</div>
+        <div class="filter-tab">Social Skills</div>
+        <div class="filter-tab">Ages 5-8</div>
+        <div class="filter-tab">Ages 9-12</div>
+        <div class="filter-tab">Ages 13+</div>
+    </div>
+
+    <!-- Games Grid Section -->
+    <section class="games-section" id="reviews">
+        <div class="section-header">
+            <h2 class="section-title">Top Educational Games</h2>
+            <a href="#" class="view-all">View All →</a>
+        </div>
+        
+        <div class="games-grid">
+            <!-- Game Card 1 -->
+            <div class="game-card">
+                <div class="game-thumbnail">
+                    <div class="rating-badge rating-high">95</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Minecraft: Education Edition</h3>
+                    <div class="game-meta">
+                        <span class="meta-item">👥 Ages 7+</span>
+                        <span class="meta-item">⏱ 200+ hours content</span>
+                    </div>
+                    <div class="educational-tags">
+                        <span class="tag strength">Creativity</span>
+                        <span class="tag strength">Problem Solving</span>
+                        <span class="tag strength">STEM</span>
+                    </div>
+                    <div class="expert-reviews">
+                        <div class="expert-badge" data-expert="Dr. Sarah Chen">SC</div>
+                        <div class="expert-badge" data-expert="Prof. Michael Torres">MT</div>
+                        <div class="expert-badge" data-expert="Jane Williams, M.Ed">JW</div>
+                        <span style="color: var(--text-secondary); font-size: 0.9em;">+12 experts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Card 2 -->
+            <div class="game-card">
+                <div class="game-thumbnail">
+                    <div class="rating-badge rating-high">92</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Portal 2</h3>
+                    <div class="game-meta">
+                        <span class="meta-item">👥 Ages 10+</span>
+                        <span class="meta-item">⏱ 30+ hours</span>
+                    </div>
+                    <div class="educational-tags">
+                        <span class="tag strength">Physics</span>
+                        <span class="tag strength">Logic</span>
+                        <span class="tag strength">Spatial Reasoning</span>
+                    </div>
+                    <div class="expert-reviews">
+                        <div class="expert-badge" data-expert="Dr. Alex Kumar">AK</div>
+                        <div class="expert-badge" data-expert="Lisa Park, PhD">LP</div>
+                        <div class="expert-badge" data-expert="Tom Anderson">TA</div>
+                        <span style="color: var(--text-secondary); font-size: 0.9em;">+8 experts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Card 3 -->
+            <div class="game-card">
+                <div class="game-thumbnail">
+                    <div class="rating-badge rating-high">89</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Civilization VI</h3>
+                    <div class="game-meta">
+                        <span class="meta-item">👥 Ages 12+</span>
+                        <span class="meta-item">⏱ 100+ hours</span>
+                    </div>
+                    <div class="educational-tags">
+                        <span class="tag strength">History</span>
+                        <span class="tag strength">Strategy</span>
+                        <span class="tag strength">Economics</span>
+                    </div>
+                    <div class="expert-reviews">
+                        <div class="expert-badge" data-expert="Prof. David Lee">DL</div>
+                        <div class="expert-badge" data-expert="Maria Garcia">MG</div>
+                        <div class="expert-badge" data-expert="Robert Chen">RC</div>
+                        <span style="color: var(--text-secondary); font-size: 0.9em;">+15 experts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Card 4 -->
+            <div class="game-card">
+                <div class="game-thumbnail">
+                    <div class="rating-badge rating-high">87</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Kerbal Space Program</h3>
+                    <div class="game-meta">
+                        <span class="meta-item">👥 Ages 10+</span>
+                        <span class="meta-item">⏱ 150+ hours</span>
+                    </div>
+                    <div class="educational-tags">
+                        <span class="tag strength">Physics</span>
+                        <span class="tag strength">Engineering</span>
+                        <span class="tag strength">Math</span>
+                    </div>
+                    <div class="expert-reviews">
+                        <div class="expert-badge" data-expert="NASA Educator">NE</div>
+                        <div class="expert-badge" data-expert="Dr. Emily Ross">ER</div>
+                        <div class="expert-badge" data-expert="James Wright">JW</div>
+                        <span style="color: var(--text-secondary); font-size: 0.9em;">+11 experts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Card 5 -->
+            <div class="game-card">
+                <div class="game-thumbnail">
+                    <div class="rating-badge rating-medium">72</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Roblox</h3>
+                    <div class="game-meta">
+                        <span class="meta-item">👥 Ages 9+</span>
+                        <span class="meta-item">⏱ Unlimited</span>
+                    </div>
+                    <div class="educational-tags">
+                        <span class="tag strength">Coding</span>
+                        <span class="tag strength">Creativity</span>
+                        <span class="tag concern">Screen Time</span>
+                    </div>
+                    <div class="expert-reviews">
+                        <div class="expert-badge" data-expert="Common Sense Media">CS</div>
+                        <div class="expert-badge" data-expert="Dr. Patricia Wu">PW</div>
+                        <div class="expert-badge" data-expert="Kevin Brown">KB</div>
+                        <span style="color: var(--text-secondary); font-size: 0.9em;">+9 experts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Card 6 -->
+            <div class="game-card">
+                <div class="game-thumbnail">
+                    <div class="rating-badge rating-low">45</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Fortnite</h3>
+                    <div class="game-meta">
+                        <span class="meta-item">👥 Ages 13+</span>
+                        <span class="meta-item">⏱ Unlimited</span>
+                    </div>
+                    <div class="educational-tags">
+                        <span class="tag strength">Teamwork</span>
+                        <span class="tag concern">Violence</span>
+                        <span class="tag concern">Addictive</span>
+                    </div>
+                    <div class="expert-reviews">
+                        <div class="expert-badge" data-expert="Dr. Susan Miller">SM</div>
+                        <div class="expert-badge" data-expert="Child Psychologist">CP</div>
+                        <div class="expert-badge" data-expert="Gaming Researcher">GR</div>
+                        <span style="color: var(--text-secondary); font-size: 0.9em;">+14 experts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Review Section -->
+    <section class="featured-section">
+        <div class="featured-card">
+            <div class="featured-content">
+                <h2>Featured Deep Dive</h2>
+                <p class="featured-description">
+                    Our team of 23 education experts spent 6 months analyzing how Minecraft can be used as a powerful educational tool. Discover how this popular game teaches everything from basic math to complex engineering concepts.
+                </p>
+                <a href="#" class="btn-dashboard">Read Full Analysis</a>
+            </div>
+            <div class="featured-image"></div>
+        </div>
+    </section>
+
+    <!-- How We Grade (replaces Experts) -->
+    <section class="experts-section" id="how-we-grade">
+        <div class="experts-container">
+            <h2 class="section-title">How We Grade Games</h2>
+            <p style="color: var(--text-secondary); margin-top: 10px;">
+                We use our <strong>Game Assessment Framework & Methodology</strong> to evaluate each title. Scores balance educational value, engagement quality, age fit, wellbeing & safety, and transfer & support. Each review yields an <strong>Ed Score (0–100)</strong> plus clear guidance for families.
+            </p>
+
+            <div class="experts-grid" style="margin-top: 30px;">
+                <div class="expert-card">
+                    <div class="expert-avatar">📚</div>
+                    <h3 class="expert-name">Learning Outcomes (30%)</h3>
+                    <p class="expert-title">Problem solving, logic, reading, math, science, history, creativity — measured via in-game tasks and learning affordances.</p>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-avatar">🎮</div>
+                    <h3 class="expert-name">Engagement Quality (25%)</h3>
+                    <p class="expert-title">Motivation design, challenge tuning, feedback loops, and replayability that sustain healthy, productive play.</p>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-avatar">👶</div>
+                    <h3 class="expert-name">Age Fit (15%)</h3>
+                    <p class="expert-title">Developmental appropriateness of mechanics, complexity, autonomy, and reading level for target age bands.</p>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-avatar">🔒</div>
+                    <h3 class="expert-name">Wellbeing & Safety (20%)</h3>
+                    <p class="expert-title">Violence/maturity content, monetization pressure, online exposure, parental controls, and ad quality.</p>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-avatar">🧭</div>
+                    <h3 class="expert-name">Transfer & Support (10%)</h3>
+                    <p class="expert-title">Scaffolds, tutorials, classroom/home extensions, and likelihood of real-world skill transfer.</p>
+                </div>
+            </div>
+
+            <div class="experts-grid" style="margin-top: 20px;">
+                <div class="expert-card">
+                    <h3 class="expert-name">Badges & Flags</h3>
+                    <p class="expert-title">We attach quick-read tags to each review:</p>
+                    <div class="educational-tags" style="justify-content:center; margin-top:10px;">
+                        <span class="tag strength">STEM Strong</span>
+                        <span class="tag strength">Creative Sandbox</span>
+                        <span class="tag">Great for Ages 7–10</span>
+                        <span class="tag concern">Online Caution</span>
+                    </div>
+                </div>
+                <div class="expert-card">
+                    <h3 class="expert-name">Transparency</h3>
+                    <p class="expert-title">Each review includes qualitative notes and a breakdown by dimension. We adjust weights by age band when appropriate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-card">
+            <div class="cta-content">
+                <h2 class="cta-title">Get Personalized Insights for Your Child</h2>
+                <p class="cta-description">Connect your gaming accounts and discover the educational value of every minute played</p>
+                <div class="cta-buttons">
+                    <a href="/dashboard.html" class="btn-primary">Start Free Trial</a>
+                    <a href="#how-we-grade" class="btn-secondary">See How We Grade</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>The Educated Gamer</h3>
+                <p style="color: var(--text-secondary); margin-top: 10px;">
+                    Making every gaming moment count for your child's education.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Browse</h3>
+                <ul class="footer-links">
+                    <li><a href="#">All Games</a></li>
+                    <li><a href="#">By Age</a></li>
+                    <li><a href="#">By Subject</a></li>
+                    <li><a href="#how-we-grade">How We Grade</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Parent Guide</a></li>
+                    <li><a href="#">Research Papers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Expert Panel</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 The Educated Gamer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Filter tabs functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                filterGames(this.textContent);
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-input').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchGames(this.value);
+            }
+        });
+
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const searchValue = document.querySelector('.search-input').value;
+            searchGames(searchValue);
+        });
+
+        // Game card interactions
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const gameTitle = this.querySelector('.game-title').textContent;
+                console.log('Opening detailed review for:', gameTitle);
+                // In production, this would navigate to a detailed review page
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Filter games function (mock implementation)
+        function filterGames(filter) {
+            console.log('Filtering games by:', filter);
+        }
+
+        // Search games function (mock implementation)
+        function searchGames(query) {
+            console.log('Searching for:', query);
+        }
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateValue(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            observer.observe(stat);
+        });
+
+        function animateValue(elem) {
+            const endValue = elem.textContent;
+            const isPercentage = endValue.includes('%');
+            const numericValue = parseFloat(endValue.replace(/[^0-9.]/g, '')) || 0;
+            let current = 0;
+            const increment = numericValue / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= numericValue) {
+                    current = numericValue;
+                    clearInterval(timer);
+                }
+                elem.textContent = isPercentage ? 
+                    Math.floor(current) + '%' : 
+                    (Number.isInteger(numericValue) ? Math.floor(current).toLocaleString() : current.toFixed(1));
+            }, 30);
+        }
+    </script>
+</body>
+</html>
